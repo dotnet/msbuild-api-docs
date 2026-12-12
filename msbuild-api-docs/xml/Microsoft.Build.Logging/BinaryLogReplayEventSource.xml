@@ -80,6 +80,32 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="EventFilter">
+      <MemberSignature Language="C#" Value="public Microsoft.Build.Logging.BinaryLogEventFilter? EventFilter { get; init; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Microsoft.Build.Logging.BinaryLogEventFilter EventFilter" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" />
+      <MemberSignature Language="VB.NET" Value="Public Property EventFilter As BinaryLogEventFilter" />
+      <MemberSignature Language="F#" Value="member this.EventFilter : Microsoft.Build.Logging.BinaryLogEventFilter with get, set" Usage="Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; property Microsoft::Build::Logging::BinaryLogEventFilter ^ EventFilter { Microsoft::Build::Logging::BinaryLogEventFilter ^ get(); void set(Microsoft::Build::Logging::BinaryLogEventFilter ^ value); };" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Microsoft.Build.Logging.BinaryLogEventFilter</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets or sets the filter for replayed build events.
+            </summary>
+        <value>To be added.</value>
+        <remarks>
+            A <see langword="null" /> filter retains all events. A filter forces structured replay;
+            see <see cref="T:Microsoft.Build.Logging.BinaryLogEventFilter" /> for deserialization and event-consistency requirements.
+            </remarks>
+      </Docs>
+    </Member>
     <Member MemberName="FileFormatVersion">
       <MemberSignature Language="C#" Value="public int FileFormatVersion { get; }" />
       <MemberSignature Language="ILAsm" Value=".property instance int32 FileFormatVersion" />
@@ -380,6 +406,10 @@
             Read the provided binary log file and raise corresponding events for each BuildEventArgs
             </summary>
         <remarks>To be added.</remarks>
+        <inheritdoc cref="M:Microsoft.Build.Logging.BinaryLogReplayEventSource.Replay(Microsoft.Build.Logging.BuildEventArgsReader,System.Threading.CancellationToken)" path="/remarks" />
+        <exception cref="T:Microsoft.Build.Logging.BinaryLogEventFilterException">
+            The <see cref="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" /> callback threw.
+            </exception>
       </Docs>
     </Member>
     <Member MemberName="Replay">
@@ -407,7 +437,18 @@
         <summary>
             Read the provided binary log file and raise corresponding events for each BuildEventArgs
             </summary>
-        <remarks>To be added.</remarks>
+        <remarks>
+            Only events accepted by <see cref="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" /> are dispatched; see
+            <see cref="T:Microsoft.Build.Logging.BinaryLogEventFilter" /> for filtering semantics.
+            Cancellation is polled before the first read and at most every 100 event-record reads,
+            including rejected events. It cannot interrupt a running callback or record read.
+            Filter failures abort replay even with <see cref="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.AllowForwardCompatibility" /> enabled;
+            they are not reported through <see cref="E:Microsoft.Build.Logging.BinaryLogReplayEventSource.RecoverableReadError" />.
+            <see cref="T:Microsoft.Build.Logging.BinaryLogEventFilterException" /> preserves the original failure and record diagnostics.
+            </remarks>
+        <exception cref="T:Microsoft.Build.Logging.BinaryLogEventFilterException">
+            The <see cref="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" /> callback threw.
+            </exception>
       </Docs>
     </Member>
     <Member MemberName="Replay">
@@ -436,6 +477,10 @@
             Read the provided binary log file and raise corresponding events for each BuildEventArgs
             </summary>
         <remarks>To be added.</remarks>
+        <inheritdoc cref="M:Microsoft.Build.Logging.BinaryLogReplayEventSource.Replay(Microsoft.Build.Logging.BuildEventArgsReader,System.Threading.CancellationToken)" path="/remarks" />
+        <exception cref="T:Microsoft.Build.Logging.BinaryLogEventFilterException">
+            The <see cref="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" /> callback threw.
+            </exception>
       </Docs>
     </Member>
     <Member MemberName="Replay">
@@ -459,11 +504,15 @@
       </Parameters>
       <Docs>
         <param name="sourceFileStream">Stream over the binlog content.</param>
-        <param name="cancellationToken" />
+        <param name="cancellationToken">A <see cref="T:System.Threading.CancellationToken" /> indicating the replay should stop as soon as possible.</param>
         <summary>
             Read the provided binary log file opened as a stream and raise corresponding events for each BuildEventArgs
             </summary>
         <remarks>To be added.</remarks>
+        <inheritdoc cref="M:Microsoft.Build.Logging.BinaryLogReplayEventSource.Replay(Microsoft.Build.Logging.BuildEventArgsReader,System.Threading.CancellationToken)" path="/remarks" />
+        <exception cref="T:Microsoft.Build.Logging.BinaryLogEventFilterException">
+            The <see cref="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" /> callback threw.
+            </exception>
       </Docs>
     </Member>
     <Member MemberName="Replay">
@@ -492,6 +541,10 @@
             Read the provided binary log file and raise corresponding events for each BuildEventArgs
             </summary>
         <remarks>To be added.</remarks>
+        <inheritdoc cref="M:Microsoft.Build.Logging.BinaryLogReplayEventSource.Replay(Microsoft.Build.Logging.BuildEventArgsReader,System.Threading.CancellationToken)" path="/remarks" />
+        <exception cref="T:Microsoft.Build.Logging.BinaryLogEventFilterException">
+            The <see cref="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" /> callback threw.
+            </exception>
       </Docs>
     </Member>
     <Member MemberName="Replay">
@@ -522,6 +575,10 @@
             Read the provided binary log file and raise corresponding events for each BuildEventArgs
             </summary>
         <remarks>To be added.</remarks>
+        <inheritdoc cref="M:Microsoft.Build.Logging.BinaryLogReplayEventSource.Replay(Microsoft.Build.Logging.BuildEventArgsReader,System.Threading.CancellationToken)" path="/remarks" />
+        <exception cref="T:Microsoft.Build.Logging.BinaryLogEventFilterException">
+            The <see cref="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" /> callback threw.
+            </exception>
       </Docs>
     </Member>
   </Members>

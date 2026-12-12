@@ -1,0 +1,231 @@
+<Type Name="BinaryLogEventFilterException" FullName="Microsoft.Build.Logging.BinaryLogEventFilterException">
+  <TypeSignature Language="C#" Value="public sealed class BinaryLogEventFilterException : Exception" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi serializable sealed beforefieldinit BinaryLogEventFilterException extends System.Exception" />
+  <TypeSignature Language="DocId" Value="T:Microsoft.Build.Logging.BinaryLogEventFilterException" />
+  <TypeSignature Language="VB.NET" Value="Public NotInheritable Class BinaryLogEventFilterException&#xA;Inherits Exception" />
+  <TypeSignature Language="F#" Value="type BinaryLogEventFilterException = class&#xA;    inherit Exception" />
+  <TypeSignature Language="C++ CLI" Value="public ref class BinaryLogEventFilterException sealed : Exception" />
+  <AssemblyInfo>
+    <AssemblyName>Microsoft.Build</AssemblyName>
+    <AssemblyVersion>15.1.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>System.Exception</BaseTypeName>
+  </Base>
+  <Interfaces />
+  <Attributes>
+    <Attribute>
+      <AttributeName Language="C#">[System.Serializable]</AttributeName>
+      <AttributeName Language="F#">[&lt;System.Serializable&gt;]</AttributeName>
+    </Attribute>
+  </Attributes>
+  <Docs>
+    <summary>
+            Wraps an exception thrown by a <see cref="T:Microsoft.Build.Logging.BinaryLogEventFilter" /> callback.
+            </summary>
+    <remarks>
+            Filter failures abort replay; they are not recoverable read errors.
+            The original failure is preserved in <see cref="P:System.Exception.InnerException" />.
+            On .NET Framework, legacy serialization preserves the exception and supplied record diagnostics
+            when marshaling exceptions across AppDomain boundaries.
+            </remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public BinaryLogEventFilterException (Exception innerException);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(class System.Exception innerException) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Build.Logging.BinaryLogEventFilterException.#ctor(System.Exception)" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (innerException As Exception)" />
+      <MemberSignature Language="F#" Value="new Microsoft.Build.Logging.BinaryLogEventFilterException : Exception -&gt; Microsoft.Build.Logging.BinaryLogEventFilterException" Usage="new Microsoft.Build.Logging.BinaryLogEventFilterException innerException" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; BinaryLogEventFilterException(Exception ^ innerException);" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="innerException" Type="System.Exception" />
+      </Parameters>
+      <Docs>
+        <param name="innerException">The exception thrown by the filter callback.</param>
+        <summary>
+            Creates a filter failure without record diagnostics.
+            </summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public BinaryLogEventFilterException (Microsoft.Build.Logging.BinaryLogEventMetadata metadata, long recordNumber, int fileFormatVersion, Exception innerException);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(valuetype Microsoft.Build.Logging.BinaryLogEventMetadata metadata, int64 recordNumber, int32 fileFormatVersion, class System.Exception innerException) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Build.Logging.BinaryLogEventFilterException.#ctor(Microsoft.Build.Logging.BinaryLogEventMetadata,System.Int64,System.Int32,System.Exception)" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (metadata As BinaryLogEventMetadata, recordNumber As Long, fileFormatVersion As Integer, innerException As Exception)" />
+      <MemberSignature Language="F#" Value="new Microsoft.Build.Logging.BinaryLogEventFilterException : Microsoft.Build.Logging.BinaryLogEventMetadata * int64 * int * Exception -&gt; Microsoft.Build.Logging.BinaryLogEventFilterException" Usage="new Microsoft.Build.Logging.BinaryLogEventFilterException (metadata, recordNumber, fileFormatVersion, innerException)" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; BinaryLogEventFilterException(Microsoft::Build::Logging::BinaryLogEventMetadata metadata, long recordNumber, int fileFormatVersion, Exception ^ innerException);" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="metadata" Type="Microsoft.Build.Logging.BinaryLogEventMetadata" />
+        <Parameter Name="recordNumber" Type="System.Int64" />
+        <Parameter Name="fileFormatVersion" Type="System.Int32" />
+        <Parameter Name="innerException" Type="System.Exception" />
+      </Parameters>
+      <Docs>
+        <param name="metadata">The failing callback's event metadata.</param>
+        <param name="recordNumber">The zero-based record number, including auxiliary records.</param>
+        <param name="fileFormatVersion">The source binlog's format version.</param>
+        <param name="innerException">The exception thrown by the filter callback.</param>
+        <summary>
+            Creates a filter failure with record diagnostics.
+            </summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="BuildEventContext">
+      <MemberSignature Language="C#" Value="public Microsoft.Build.Framework.BuildEventContext? BuildEventContext { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Microsoft.Build.Framework.BuildEventContext BuildEventContext" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Build.Logging.BinaryLogEventFilterException.BuildEventContext" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property BuildEventContext As BuildEventContext" />
+      <MemberSignature Language="F#" Value="member this.BuildEventContext : Microsoft.Build.Framework.BuildEventContext" Usage="Microsoft.Build.Logging.BinaryLogEventFilterException.BuildEventContext" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; property Microsoft::Build::Framework::BuildEventContext ^ BuildEventContext { Microsoft::Build::Framework::BuildEventContext ^ get(); };" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Microsoft.Build.Framework.BuildEventContext</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the build context passed to the filter, or <see langword="null" /> if unavailable.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="FileFormatVersion">
+      <MemberSignature Language="C#" Value="public int? FileFormatVersion { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.Nullable`1&lt;int32&gt; FileFormatVersion" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Build.Logging.BinaryLogEventFilterException.FileFormatVersion" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property FileFormatVersion As Nullable(Of Integer)" />
+      <MemberSignature Language="F#" Value="member this.FileFormatVersion : Nullable&lt;int&gt;" Usage="Microsoft.Build.Logging.BinaryLogEventFilterException.FileFormatVersion" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; property Nullable&lt;int&gt; FileFormatVersion { Nullable&lt;int&gt; get(); };" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Nullable&lt;System.Int32&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the source binlog's format version, or <see langword="null" /> if unavailable.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="GetObjectData">
+      <MemberSignature Language="C#" Value="public override void GetObjectData (System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig virtual instance void GetObjectData(class System.Runtime.Serialization.SerializationInfo info, valuetype System.Runtime.Serialization.StreamingContext context) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Build.Logging.BinaryLogEventFilterException.GetObjectData(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)" />
+      <MemberSignature Language="VB.NET" Value="Public Overrides Sub GetObjectData (info As SerializationInfo, context As StreamingContext)" />
+      <MemberSignature Language="F#" Value="override this.GetObjectData : System.Runtime.Serialization.SerializationInfo * System.Runtime.Serialization.StreamingContext -&gt; unit" Usage="binaryLogEventFilterException.GetObjectData (info, context)" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; override void GetObjectData(System::Runtime::Serialization::SerializationInfo ^ info, System::Runtime::Serialization::StreamingContext context);" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="info" Type="System.Runtime.Serialization.SerializationInfo" />
+        <Parameter Name="context" Type="System.Runtime.Serialization.StreamingContext" />
+      </Parameters>
+      <Docs>
+        <param name="info">The serialization data to populate.</param>
+        <param name="context">The serialization context.</param>
+        <summary>
+            Serializes the exception and record diagnostics.
+            </summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="OriginalBuildEventContext">
+      <MemberSignature Language="C#" Value="public Microsoft.Build.Framework.BuildEventContext? OriginalBuildEventContext { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Microsoft.Build.Framework.BuildEventContext OriginalBuildEventContext" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Build.Logging.BinaryLogEventFilterException.OriginalBuildEventContext" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property OriginalBuildEventContext As BuildEventContext" />
+      <MemberSignature Language="F#" Value="member this.OriginalBuildEventContext : Microsoft.Build.Framework.BuildEventContext" Usage="Microsoft.Build.Logging.BinaryLogEventFilterException.OriginalBuildEventContext" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; property Microsoft::Build::Framework::BuildEventContext ^ OriginalBuildEventContext { Microsoft::Build::Framework::BuildEventContext ^ get(); };" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Microsoft.Build.Framework.BuildEventContext</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the original target-skipped context, or <see langword="null" /> if unavailable.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="RecordKind">
+      <MemberSignature Language="C#" Value="public Microsoft.Build.Logging.BinaryLogRecordKind? RecordKind { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.Nullable`1&lt;valuetype Microsoft.Build.Logging.BinaryLogRecordKind&gt; RecordKind" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Build.Logging.BinaryLogEventFilterException.RecordKind" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property RecordKind As Nullable(Of BinaryLogRecordKind)" />
+      <MemberSignature Language="F#" Value="member this.RecordKind : Nullable&lt;Microsoft.Build.Logging.BinaryLogRecordKind&gt;" Usage="Microsoft.Build.Logging.BinaryLogEventFilterException.RecordKind" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; property Nullable&lt;Microsoft::Build::Logging::BinaryLogRecordKind&gt; RecordKind { Nullable&lt;Microsoft::Build::Logging::BinaryLogRecordKind&gt; get(); };" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Nullable&lt;Microsoft.Build.Logging.BinaryLogRecordKind&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the record kind, or <see langword="null" /> if unavailable.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="RecordNumber">
+      <MemberSignature Language="C#" Value="public long? RecordNumber { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.Nullable`1&lt;int64&gt; RecordNumber" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Build.Logging.BinaryLogEventFilterException.RecordNumber" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property RecordNumber As Nullable(Of Long)" />
+      <MemberSignature Language="F#" Value="member this.RecordNumber : Nullable&lt;int64&gt;" Usage="Microsoft.Build.Logging.BinaryLogEventFilterException.RecordNumber" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; property Nullable&lt;long&gt; RecordNumber { Nullable&lt;long&gt; get(); };" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Nullable&lt;System.Int64&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the zero-based record number, including auxiliary and rejected records,
+            or <see langword="null" /> if unavailable.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>
