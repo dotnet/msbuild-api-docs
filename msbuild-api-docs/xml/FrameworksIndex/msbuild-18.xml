@@ -445,6 +445,7 @@
       <Member Id="M:Microsoft.Build.Construction.ElementLocation.GetHashCode" />
       <Member Id="M:Microsoft.Build.Construction.ElementLocation.ToString" />
       <Member Id="P:Microsoft.Build.Construction.ElementLocation.Column" />
+      <Member Id="P:Microsoft.Build.Construction.ElementLocation.Empty" />
       <Member Id="P:Microsoft.Build.Construction.ElementLocation.EmptyLocation" />
       <Member Id="P:Microsoft.Build.Construction.ElementLocation.File" />
       <Member Id="P:Microsoft.Build.Construction.ElementLocation.Line" />
@@ -3582,11 +3583,28 @@
       <Member Id="M:Microsoft.Build.Logging.ArchiveStream.ToArchiveFile" />
       <Member Id="P:Microsoft.Build.Logging.ArchiveStream.ContentReader" />
     </Type>
+    <Type Name="Microsoft.Build.Logging.BinaryLogEventFilter" Id="T:Microsoft.Build.Logging.BinaryLogEventFilter" />
+    <Type Name="Microsoft.Build.Logging.BinaryLogEventFilterException" Id="T:Microsoft.Build.Logging.BinaryLogEventFilterException">
+      <Member Id="M:Microsoft.Build.Logging.BinaryLogEventFilterException.#ctor(Microsoft.Build.Logging.BinaryLogEventMetadata,System.Int64,System.Int32,System.Exception)" />
+      <Member Id="M:Microsoft.Build.Logging.BinaryLogEventFilterException.#ctor(System.Exception)" />
+      <Member Id="M:Microsoft.Build.Logging.BinaryLogEventFilterException.GetObjectData(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogEventFilterException.BuildEventContext" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogEventFilterException.FileFormatVersion" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogEventFilterException.OriginalBuildEventContext" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogEventFilterException.RecordKind" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogEventFilterException.RecordNumber" />
+    </Type>
+    <Type Name="Microsoft.Build.Logging.BinaryLogEventMetadata" Id="T:Microsoft.Build.Logging.BinaryLogEventMetadata">
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogEventMetadata.BuildEventContext" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogEventMetadata.OriginalBuildEventContext" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogEventMetadata.RecordKind" />
+    </Type>
     <Type Name="Microsoft.Build.Logging.BinaryLogger" Id="T:Microsoft.Build.Logging.BinaryLogger">
       <Member Id="M:Microsoft.Build.Logging.BinaryLogger.#ctor" />
       <Member Id="M:Microsoft.Build.Logging.BinaryLogger.ExtractFilePathFromParameters(System.String)" />
       <Member Id="M:Microsoft.Build.Logging.BinaryLogger.ExtractNonPathParameters(System.String)" />
       <Member Id="M:Microsoft.Build.Logging.BinaryLogger.Initialize(Microsoft.Build.Framework.IEventSource)" />
+      <Member Id="M:Microsoft.Build.Logging.BinaryLogger.Initialize(Microsoft.Build.Framework.IEventSource,System.IO.Stream)" />
       <Member Id="M:Microsoft.Build.Logging.BinaryLogger.ParseParameters(System.String)" />
       <Member Id="M:Microsoft.Build.Logging.BinaryLogger.ProcessParameters(System.String[])" />
       <Member Id="M:Microsoft.Build.Logging.BinaryLogger.Shutdown" />
@@ -3609,6 +3627,7 @@
     </Type>
     <Type Name="Microsoft.Build.Logging.BinaryLoggerParameters" Id="T:Microsoft.Build.Logging.BinaryLoggerParameters">
       <Member Id="M:Microsoft.Build.Logging.BinaryLoggerParameters.#ctor" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLoggerParameters.ExcludedEventKinds" />
       <Member Id="P:Microsoft.Build.Logging.BinaryLoggerParameters.LogFilePath" />
       <Member Id="P:Microsoft.Build.Logging.BinaryLoggerParameters.OmitInitialInfo" />
       <Member Id="P:Microsoft.Build.Logging.BinaryLoggerParameters.ProjectImportsCollectionMode" />
@@ -3676,6 +3695,7 @@
       <Member Id="M:Microsoft.Build.Logging.BinaryLogReplayEventSource.Replay(System.String)" />
       <Member Id="M:Microsoft.Build.Logging.BinaryLogReplayEventSource.Replay(System.String,System.Threading.CancellationToken)" />
       <Member Id="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.AllowForwardCompatibility" />
+      <Member Id="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.EventFilter" />
       <Member Id="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.FileFormatVersion" />
       <Member Id="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.FormatVersionMismatchWarning" />
       <Member Id="P:Microsoft.Build.Logging.BinaryLogReplayEventSource.MinimumReaderVersion" />
@@ -3697,6 +3717,7 @@
       <Member Id="M:Microsoft.Build.Logging.BuildEventArgsReader.#ctor(System.IO.BinaryReader,System.Int32)" />
       <Member Id="M:Microsoft.Build.Logging.BuildEventArgsReader.Dispose" />
       <Member Id="M:Microsoft.Build.Logging.BuildEventArgsReader.Read" />
+      <Member Id="M:Microsoft.Build.Logging.BuildEventArgsReader.Read(Microsoft.Build.Logging.BinaryLogEventFilter)" />
       <Member Id="P:Microsoft.Build.Logging.BuildEventArgsReader.CloseInput" />
       <Member Id="P:Microsoft.Build.Logging.BuildEventArgsReader.SkipUnknownEventParts" />
       <Member Id="P:Microsoft.Build.Logging.BuildEventArgsReader.SkipUnknownEvents" />

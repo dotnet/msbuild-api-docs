@@ -31,13 +31,15 @@
   </Attributes>
   <Docs>
     <summary>
-            The location of an XML node in a file.
-            Any editing of the project XML through the MSBuild API's will invalidate locations in that XML until the XML is reloaded.
+             Represents the location of an MSBuild XML element in a file.
             </summary>
     <remarks>
-            This object is IMMUTABLE, so that it can be passed around arbitrarily.
-            DO NOT make these objects any larger. There are huge numbers of them and they are transmitted between nodes.
-            </remarks>
+             Instances are immutable. Editing project XML through the MSBuild APIs invalidates locations associated
+             with that XML until it is reloaded.
+             <para>
+              Keep this type and its implementations compact. A project can contain many thousands of locations, and
+              locations are transferred between build nodes.
+             </para></remarks>
   </Docs>
   <Members>
     <Member MemberName=".ctor">
@@ -75,7 +77,7 @@
         <AssemblyVersion>15.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute>
+        <Attribute FrameworkAlternate="msbuild-15;msbuild-15-netcore;msbuild-16;msbuild-16-netcore;msbuild-17;msbuild-17-netcore;msbuild-18-netcore;netframework-4.5;netframework-4.5.1;netframework-4.5.2;netframework-4.6;netframework-4.6.1;netframework-4.6.2;netframework-4.7;netframework-4.7.1;netframework-4.7.2;netframework-4.8;netframework-4.8.1">
           <AttributeName Language="C#">[System.Diagnostics.DebuggerBrowsable(System.Diagnostics.DebuggerBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Diagnostics.DebuggerBrowsable(System.Diagnostics.DebuggerBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -85,21 +87,20 @@
       </ReturnValue>
       <Docs>
         <summary>
-            The column number where this element exists in its file.
-            The first column is numbered 1.
-            Zero indicates "unknown location".
+             Gets the one-based column number, or <c>0</c> when the column is unknown.
             </summary>
         <value>Returns <see cref="T:System.Int32" />.</value>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
     <Member MemberName="Create">
-      <MemberSignature Language="C#" Value="public static Microsoft.Build.Construction.ElementLocation Create (string file, int line, int column);" FrameworkAlternate="msbuild-17;msbuild-17-netcore;msbuild-18;msbuild-18-netcore" />
+      <MemberSignature Language="C#" Value="public static Microsoft.Build.Construction.ElementLocation Create (string file, int line, int column);" FrameworkAlternate="msbuild-17;msbuild-17-netcore;msbuild-18-netcore" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Microsoft.Build.Construction.ElementLocation Create(string file, int32 line, int32 column) cil managed" FrameworkAlternate="msbuild-17;msbuild-17-netcore;msbuild-18;msbuild-18-netcore" />
       <MemberSignature Language="DocId" Value="M:Microsoft.Build.Construction.ElementLocation.Create(System.String,System.Int32,System.Int32)" FrameworkAlternate="msbuild-17;msbuild-17-netcore;msbuild-18;msbuild-18-netcore" />
       <MemberSignature Language="VB.NET" Value="Public Shared Function Create (file As String, line As Integer, column As Integer) As ElementLocation" FrameworkAlternate="msbuild-17;msbuild-17-netcore;msbuild-18;msbuild-18-netcore" />
       <MemberSignature Language="F#" Value="static member Create : string * int * int -&gt; Microsoft.Build.Construction.ElementLocation" Usage="Microsoft.Build.Construction.ElementLocation.Create (file, line, column)" FrameworkAlternate="msbuild-17;msbuild-17-netcore;msbuild-18;msbuild-18-netcore" />
       <MemberSignature Language="C++ CLI" Value="public:&#xA; static Microsoft::Build::Construction::ElementLocation ^ Create(System::String ^ file, int line, int column);" FrameworkAlternate="msbuild-17;msbuild-17-netcore;msbuild-18;msbuild-18-netcore" />
+      <MemberSignature Language="C#" Value="public static Microsoft.Build.Construction.ElementLocation Create (string? file, int line, int column);" FrameworkAlternate="msbuild-18" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Build</AssemblyName>
@@ -114,18 +115,44 @@
         <Parameter Name="column" Type="System.Int32" Index="2" FrameworkAlternate="msbuild-17;msbuild-17-netcore;msbuild-18;msbuild-18-netcore" />
       </Parameters>
       <Docs>
-        <param name="file">To be added.</param>
-        <param name="line">To be added.</param>
-        <param name="column">To be added.</param>
+        <param name="file">The file containing the element, or <see langword="null" /> if unknown.</param>
+        <param name="line">The one-based line number, or <c>0</c> if unknown.</param>
+        <param name="column">The one-based column number, or <c>0</c> if unknown.</param>
         <summary>
-            Constructor for the case where we have most or all information.
-            Numerical values must be 1-based, non-negative; 0 indicates unknown
-            File may be null, indicating the file was not loaded from disk.
+             Creates a location from a file and optional line and column coordinates.
             </summary>
-        <returns>To be added.</returns>
+        <returns>
+             A location containing the supplied information. Returns <see cref="P:Microsoft.Build.Construction.ElementLocation.Empty" /> when
+             <paramref name="file" /> is <see langword="null" /> or empty and both coordinates are <c>0</c>.
+            </returns>
         <remarks>
-            In AG there are 600 locations that have a file but zero line and column.
-            In theory yet another derived class could be made for these to save 4 bytes each.
+             The returned object uses a compact representation based on the supplied information.
+            </remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Empty">
+      <MemberSignature Language="C#" Value="public static Microsoft.Build.Construction.ElementLocation Empty { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property class Microsoft.Build.Construction.ElementLocation Empty" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Build.Construction.ElementLocation.Empty" />
+      <MemberSignature Language="VB.NET" Value="Public Shared ReadOnly Property Empty As ElementLocation" />
+      <MemberSignature Language="F#" Value="static member Empty : Microsoft.Build.Construction.ElementLocation" Usage="Microsoft.Build.Construction.ElementLocation.Empty" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; static property Microsoft::Build::Construction::ElementLocation ^ Empty { Microsoft::Build::Construction::ElementLocation ^ get(); };" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Microsoft.Build.Construction.ElementLocation</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+             Gets the singleton location with no file, line, or column information.
+            </summary>
+        <value>To be added.</value>
+        <remarks>
+             Use <see langword="null" /> when a location is absent. Use this value when an object has a location
+             conceptually, but no specific location is available, such as an unnamed in-memory project.
             </remarks>
       </Docs>
     </Member>
@@ -141,27 +168,33 @@
         <AssemblyName>Microsoft.Build</AssemblyName>
         <AssemblyVersion>15.1.0.0</AssemblyVersion>
       </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="msbuild-18">
+          <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
       <ReturnValue>
         <ReturnType>Microsoft.Build.Construction.ElementLocation</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>
-            Gets the empty element location.
-            This is not to be used when something is "missing": that should have a null location.
-            It is to be used for the project location when the project has not been given a name.
-            In that case, it exists, but can't have a specific location.
+             Gets the singleton location with no file, line, or column information.
             </summary>
         <value>To be added.</value>
-        <remarks>To be added.</remarks>
+        <remarks>
+             This compatibility property returns <see cref="P:Microsoft.Build.Construction.ElementLocation.Empty" />. Use <see cref="P:Microsoft.Build.Construction.ElementLocation.Empty" /> in new code.
+            </remarks>
       </Docs>
     </Member>
     <Member MemberName="Equals">
-      <MemberSignature Language="C#" Value="public override bool Equals (object obj);" />
+      <MemberSignature Language="C#" Value="public override bool Equals (object obj);" FrameworkAlternate="msbuild-15;msbuild-15-netcore;msbuild-16;msbuild-16-netcore;msbuild-17;msbuild-17-netcore;msbuild-18-netcore;netframework-4.5;netframework-4.5.1;netframework-4.5.2;netframework-4.6;netframework-4.6.1;netframework-4.6.2;netframework-4.7;netframework-4.7.1;netframework-4.7.2;netframework-4.8;netframework-4.8.1" />
       <MemberSignature Language="ILAsm" Value=".method public hidebysig virtual instance bool Equals(object obj) cil managed" />
       <MemberSignature Language="DocId" Value="M:Microsoft.Build.Construction.ElementLocation.Equals(System.Object)" />
       <MemberSignature Language="VB.NET" Value="Public Overrides Function Equals (obj As Object) As Boolean" />
       <MemberSignature Language="F#" Value="override this.Equals : obj -&gt; bool" Usage="elementLocation.Equals obj" />
       <MemberSignature Language="C++ CLI" Value="public:&#xA; override bool Equals(System::Object ^ obj);" />
+      <MemberSignature Language="C#" Value="public override bool Equals (object? obj);" FrameworkAlternate="msbuild-18" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Build</AssemblyName>
@@ -175,14 +208,17 @@
         <Parameter Name="obj" Type="System.Object" />
       </Parameters>
       <Docs>
-        <param name="obj">The element location to compare to this element location.</param>
+        <param name="obj">The object to compare with this location.</param>
         <summary>
-            Override Equals so that identical
-            fields imply equal objects.
+             Determines whether an object represents the same file, line, and column as this location.
             </summary>
         <returns>
-          <see langword="true" /> if the objects are equal; otherwise, <see langword="false" />.</returns>
-        <remarks>To be added.</remarks>
+          <see langword="true" /> when <paramref name="obj" /> is an <see cref="T:Microsoft.Build.Construction.ElementLocation" /> with the same
+             file, line, and column; otherwise, <see langword="false" />.
+            </returns>
+        <remarks>
+             File names are compared using <see cref="F:System.StringComparison.OrdinalIgnoreCase" /> on all platforms.
+            </remarks>
       </Docs>
     </Member>
     <Member MemberName="File">
@@ -202,7 +238,7 @@
         <AssemblyVersion>15.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute>
+        <Attribute FrameworkAlternate="msbuild-15;msbuild-15-netcore;msbuild-16;msbuild-16-netcore;msbuild-17;msbuild-17-netcore;msbuild-18-netcore;netframework-4.5;netframework-4.5.1;netframework-4.5.2;netframework-4.6;netframework-4.6.1;netframework-4.6.2;netframework-4.7;netframework-4.7.1;netframework-4.7.2;netframework-4.8;netframework-4.8.1">
           <AttributeName Language="C#">[System.Diagnostics.DebuggerBrowsable(System.Diagnostics.DebuggerBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Diagnostics.DebuggerBrowsable(System.Diagnostics.DebuggerBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -212,13 +248,13 @@
       </ReturnValue>
       <Docs>
         <summary>
-            The file from which this particular element originated.  It may
-            differ from the ProjectFile if, for instance, it was part of
-            an import or originated in a targets file.
-            If not known, returns empty string.
+             Gets the file from which the element originated, or an empty string when the file is unknown.
             </summary>
         <value>Returns <see cref="T:System.String" />.</value>
-        <remarks>To be added.</remarks>
+        <remarks>
+             This path may differ from the project path when the element originated in an imported project or
+             targets file.
+            </remarks>
       </Docs>
     </Member>
     <Member MemberName="GetHashCode">
@@ -240,9 +276,12 @@
       <Parameters />
       <Docs>
         <summary>
-            Get reasonable hash code.
+             Returns a hash code for this location.
             </summary>
-        <returns>Returns <see cref="T:System.Int32" />.</returns>
+        <returns>
+             A hash code derived from the line and column. This is done to avoid breaking changes
+             with potential user-derived <see cref="T:Microsoft.Build.Construction.ElementLocation" /> instances.
+            </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -263,7 +302,7 @@
         <AssemblyVersion>15.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute>
+        <Attribute FrameworkAlternate="msbuild-15;msbuild-15-netcore;msbuild-16;msbuild-16-netcore;msbuild-17;msbuild-17-netcore;msbuild-18-netcore;netframework-4.5;netframework-4.5.1;netframework-4.5.2;netframework-4.6;netframework-4.6.1;netframework-4.6.2;netframework-4.7;netframework-4.7.1;netframework-4.7.2;netframework-4.8;netframework-4.8.1">
           <AttributeName Language="C#">[System.Diagnostics.DebuggerBrowsable(System.Diagnostics.DebuggerBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Diagnostics.DebuggerBrowsable(System.Diagnostics.DebuggerBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -273,9 +312,7 @@
       </ReturnValue>
       <Docs>
         <summary>
-            The line number where this element exists in its file.
-            The first line is numbered 1.
-            Zero indicates "unknown location".
+             Gets the one-based line number, or <c>0</c> when the line is unknown.
             </summary>
         <value>Returns <see cref="T:System.Int32" />.</value>
         <remarks>To be added.</remarks>
@@ -302,15 +339,14 @@
       </ReturnValue>
       <Docs>
         <summary>
-            The location in a form suitable for replacement
-            into a message.
-            Example: "c:\foo\bar.csproj (12,34)"
-            Calling this creates and formats a new string.
-            PREFER TO PUT THE LOCATION INFORMATION AT THE START OF THE MESSAGE INSTEAD.
-            Only in rare cases should the location go within the message itself.
+             Gets the location formatted for inclusion in a message.
             </summary>
         <value>Returns <see cref="T:System.String" />.</value>
-        <remarks>To be added.</remarks>
+        <remarks>
+             The returned value has the form <c>file</c>, <c>file (line)</c>, or
+             <c>file (line,column)</c>, depending on the available coordinates. Prefer placing location information
+             at the beginning of a message rather than embedding it within the message text.
+            </remarks>
       </Docs>
     </Member>
     <Member MemberName="ToString">
@@ -332,9 +368,11 @@
       <Parameters />
       <Docs>
         <summary>
-            Location of element.
+             Returns the location formatted for inclusion in a message.
             </summary>
-        <returns>Returns <see cref="T:System.String" />.</returns>
+        <returns>
+             The value of <see cref="P:Microsoft.Build.Construction.ElementLocation.LocationString" />.
+            </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>

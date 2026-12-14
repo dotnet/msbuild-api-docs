@@ -181,6 +181,39 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="Initialize">
+      <MemberSignature Language="C#" Value="public void Initialize (Microsoft.Build.Framework.IEventSource eventSource, System.IO.Stream outputStream);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance void Initialize(class Microsoft.Build.Framework.IEventSource eventSource, class System.IO.Stream outputStream) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Build.Logging.BinaryLogger.Initialize(Microsoft.Build.Framework.IEventSource,System.IO.Stream)" />
+      <MemberSignature Language="VB.NET" Value="Public Sub Initialize (eventSource As IEventSource, outputStream As Stream)" />
+      <MemberSignature Language="F#" Value="member this.Initialize : Microsoft.Build.Framework.IEventSource * System.IO.Stream -&gt; unit" Usage="binaryLogger.Initialize (eventSource, outputStream)" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; void Initialize(Microsoft::Build::Framework::IEventSource ^ eventSource, System::IO::Stream ^ outputStream);" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Build</AssemblyName>
+        <AssemblyVersion>15.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="eventSource" Type="Microsoft.Build.Framework.IEventSource" Index="0" FrameworkAlternate="msbuild-18" />
+        <Parameter Name="outputStream" Type="System.IO.Stream" Index="1" FrameworkAlternate="msbuild-18" />
+      </Parameters>
+      <Docs>
+        <param name="eventSource">The source of build events.</param>
+        <param name="outputStream">A writable stream, closed by <see cref="M:Microsoft.Build.Logging.BinaryLogger.Shutdown" />.</param>
+        <summary>
+            Initializes the logger to write to the supplied stream instead of the configured log file.
+            </summary>
+        <remarks>
+            The configured file path still identifies the log in metadata and controls import archive paths.
+            The caller must dispose the stream if initialization fails.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="outputStream" /> is null.</exception>
+      </Docs>
+    </Member>
     <Member MemberName="Parameters">
       <MemberSignature Language="C#" Value="public string Parameters { get; set; }" />
       <MemberSignature Language="ILAsm" Value=".property instance string Parameters" />
@@ -237,6 +270,7 @@
             - LogFile=&lt;path&gt; or just &lt;path&gt; (must end with .binlog): specifies the output file path
             - ProjectImports=None|Embed|ZipFile: controls project imports collection
             - OmitInitialInfo: omits initial build information
+            - Exclude=&lt;kind&gt;[,&lt;kind&gt;...]: excludes event kinds from this logger only
             
             Wildcards ({}) in the LogFile path are NOT expanded by this method. The returned LogFilePath
             will be null for wildcard patterns, and callers should handle expansion separately if needed.
